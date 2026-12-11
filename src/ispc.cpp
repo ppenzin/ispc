@@ -2087,6 +2087,10 @@ Target::Target(Arch arch, const char *cpu, ISPCTarget ispc_target, PICLevel picL
         break;
 #else
     case ISPCTarget::rvv_x4:
+    case ISPCTarget::rvv_x8:
+    case ISPCTarget::rvv_x16:
+    case ISPCTarget::rvv_x32:
+    case ISPCTarget::rvv_x64:
         unsupported_target = true;
         break;
 #endif
