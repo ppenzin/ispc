@@ -2085,6 +2085,18 @@ Target::Target(Arch arch, const char *cpu, ISPCTarget ispc_target, PICLevel picL
         this->m_maskBitCount = 1;
         CPUfromISA = CPU_Generic_RV64GCV;
         break;
+    case ISPCTarget::rvv_x8:
+        this->m_isa = Target::RV64GCV;
+        this->m_nativeVectorWidth = 8;
+        this->m_nativeVectorAlignment = 32;
+        this->m_dataTypeWidth = 32;
+        this->m_vectorWidth = 8;
+        this->m_hasScatter = false;
+        this->m_hasGather = false;
+        this->m_maskingIsFree = false;
+        this->m_maskBitCount = 1;
+        CPUfromISA = CPU_Generic_RV64GCV;
+        break;
 #else
     case ISPCTarget::rvv_x4:
     case ISPCTarget::rvv_x8:
@@ -3207,9 +3219,17 @@ Target::ISA Target::TargetToISA(ISPCTarget target) {
 #endif // ISPC_PPC64_ENABLED
 #ifdef ISPC_RISCV_ENABLED
     case ISPCTarget::rvv_x4:
+    case ISPCTarget::rvv_x8:
+    case ISPCTarget::rvv_x16:
+    case ISPCTarget::rvv_x32:
+    case ISPCTarget::rvv_x64:
         return Target::ISA::RV64GCV;
 #else  // ISPC_RISCV_ENABLED
     case ISPCTarget::rvv_x4:
+    case ISPCTarget::rvv_x8:
+    case ISPCTarget::rvv_x16:
+    case ISPCTarget::rvv_x32:
+    case ISPCTarget::rvv_x64:
         return Target::ISA::NUM_ISAS;
 #endif // ISPC_RISCV_ENABLED
 #ifdef ISPC_WASM_ENABLED
