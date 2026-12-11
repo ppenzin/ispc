@@ -270,7 +270,15 @@ ISPCTarget operator++(ISPCTarget &target, int dummy) {
                   "Enum ISPCTarget is not sequential");
     static_assert(static_cast<underlying>(ISPCTarget::rvv_x4) == static_cast<underlying>(ISPCTarget::vsx_i32x8) + 1,
                   "Enum ISPCTarget is not sequential");
-    static_assert(static_cast<underlying>(ISPCTarget::wasm_i32x4) == static_cast<underlying>(ISPCTarget::rvv_x4) + 1,
+    static_assert(static_cast<underlying>(ISPCTarget::rvv_x8) == static_cast<underlying>(ISPCTarget::rvv_x4) + 1,
+                  "Enum ISPCTarget is not sequential");
+    static_assert(static_cast<underlying>(ISPCTarget::rvv_x16) == static_cast<underlying>(ISPCTarget::rvv_x8) + 1,
+                  "Enum ISPCTarget is not sequential");
+    static_assert(static_cast<underlying>(ISPCTarget::rvv_x32) == static_cast<underlying>(ISPCTarget::rvv_x16) + 1,
+                  "Enum ISPCTarget is not sequential");
+    static_assert(static_cast<underlying>(ISPCTarget::rvv_x64) == static_cast<underlying>(ISPCTarget::rvv_x32) + 1,
+                  "Enum ISPCTarget is not sequential");
+    static_assert(static_cast<underlying>(ISPCTarget::wasm_i32x4) == static_cast<underlying>(ISPCTarget::rvv_x64) + 1,
                   "Enum ISPCTarget is not sequential");
     static_assert(static_cast<underlying>(ISPCTarget::xelp_x8) == static_cast<underlying>(ISPCTarget::wasm_i32x4) + 1,
                   "Enum ISPCTarget is not sequential");
@@ -545,6 +553,14 @@ ISPCTarget ParseISPCTarget(std::string target) {
         return ISPCTarget::vsx_i32x8;
     } else if (target == "rvv-x4") {
         return ISPCTarget::rvv_x4;
+    } else if (target == "rvv-x8") {
+        return ISPCTarget::rvv_x8;
+    } else if (target == "rvv-x16") {
+        return ISPCTarget::rvv_x16;
+    } else if (target == "rvv-x32") {
+        return ISPCTarget::rvv_x32;
+    } else if (target == "rvv-x64") {
+        return ISPCTarget::rvv_x64;
     } else if (target == "wasm-i32x4") {
         return ISPCTarget::wasm_i32x4;
     } else if (target == "xelp-x8") {
@@ -771,6 +787,14 @@ std::string ISPCTargetToString(ISPCTarget target) {
         return "vsx-i32x8";
     case ISPCTarget::rvv_x4:
         return "rvv-x4";
+    case ISPCTarget::rvv_x8:
+        return "rvv-x8";
+    case ISPCTarget::rvv_x16:
+        return "rvv-x16";
+    case ISPCTarget::rvv_x32:
+        return "rvv-x32";
+    case ISPCTarget::rvv_x64:
+        return "rvv-x64";
     case ISPCTarget::wasm_i32x4:
         return "wasm-i32x4";
     case ISPCTarget::xelp_x8:
@@ -952,6 +976,10 @@ bool ISPCTargetIsNeon(ISPCTarget target) {
 bool ISPCTargetIsRiscV(ISPCTarget target) {
     switch (target) {
     case ISPCTarget::rvv_x4:
+    case ISPCTarget::rvv_x8:
+    case ISPCTarget::rvv_x16:
+    case ISPCTarget::rvv_x32:
+    case ISPCTarget::rvv_x64:
         return true;
     default:
         return false;
