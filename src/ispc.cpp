@@ -2097,6 +2097,42 @@ Target::Target(Arch arch, const char *cpu, ISPCTarget ispc_target, PICLevel picL
         this->m_maskBitCount = 1;
         CPUfromISA = CPU_Generic_RV64GCV;
         break;
+    case ISPCTarget::rvv_x16:
+        this->m_isa = Target::RV64GCV;
+        this->m_nativeVectorWidth = 16;
+        this->m_nativeVectorAlignment = 64;
+        this->m_dataTypeWidth = 32;
+        this->m_vectorWidth = 16;
+        this->m_hasScatter = false;
+        this->m_hasGather = false;
+        this->m_maskingIsFree = false;
+        this->m_maskBitCount = 1;
+        CPUfromISA = CPU_Generic_RV64GCV;
+        break;
+    case ISPCTarget::rvv_x32:
+        this->m_isa = Target::RV64GCV;
+        this->m_nativeVectorWidth = 32;
+        this->m_nativeVectorAlignment = 128;
+        this->m_dataTypeWidth = 32;
+        this->m_vectorWidth = 32;
+        this->m_hasScatter = false;
+        this->m_hasGather = false;
+        this->m_maskingIsFree = false;
+        this->m_maskBitCount = 1;
+        CPUfromISA = CPU_Generic_RV64GCV;
+        break;
+    case ISPCTarget::rvv_x64:
+        this->m_isa = Target::RV64GCV;
+        this->m_nativeVectorWidth = 64;
+        this->m_nativeVectorAlignment = 256;
+        this->m_dataTypeWidth = 32;
+        this->m_vectorWidth = 64;
+        this->m_hasScatter = false;
+        this->m_hasGather = false;
+        this->m_maskingIsFree = false;
+        this->m_maskBitCount = 1;
+        CPUfromISA = CPU_Generic_RV64GCV;
+        break;
 #else
     case ISPCTarget::rvv_x4:
     case ISPCTarget::rvv_x8:
